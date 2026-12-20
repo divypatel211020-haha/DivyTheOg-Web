@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DivyTheOg — Profile Card</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-dark: #0e1015;
+      --card-bg: #181b24;
+      --card-border: #2c3142;
+      --text-main: #f3f5f8;
+      --text-muted: #9aa3b8;
+      --mc-green: #3c8527;
+      --mc-green-hi: #5cb840;
+      --mc-green-lo: #245317;
+      --yt-bg: #c4302b;
+      --yt-hi: #eb4d47;
+      --yt-lo: #7a1c19;
+      --ig-bg: #b83278;
+      --ig-hi: #e0569e;
+      --ig-lo: #6e1a46;
+      --mail-bg: #2c6ea8;
+      --mail-hi: #4b94d4;
+      --mail-lo: #184266;
+      --dc-bg: #4b57c4;
+      --dc-hi: #727ef0;
+      --dc-lo: #2b337a;
+      --cf-bg: #c95b1e;
+      --cf-hi: #f17c38;
+      --cf-lo: #78330d;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      padding: 24px 16px;
+      background:
+        radial-gradient(circle at 50% 15%, rgba(92, 184, 64, 0.14), transparent 50%),
+        var(--bg-dark);
+      color: var(--text-main);
+      font-family: 'VT323', monospace;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    .particles {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 0;
+    }
+
+    .particle {
+      position: absolute;
+      width: 8px;
+      height: 8px;
+      background: rgba(255, 255, 255, 0.12);
+      animation: floatUp linear infinite;
+    }
+
+    @keyframes floatUp {
+      from {
+        transform: translateY(110vh) rotate(0deg);
+        opacity: 0;
+      }
+      15% {
+        opacity: 1;
+      }
+      85% {
+        opacity: 1;
+      }
+      to {
+        transform: translateY(-15vh) rotate(360deg);
+        opacity: 0;
+      }
+    }
+
+    .card {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      max-width: 420px;
+      background: var(--card-bg);
+      border: 3px solid var(--card-border);
+      box-shadow:
+        0 0 0 3px #0a0c10,
+        0 18px 45px rgba(0, 0, 0, 0.65);
+      padding: 32px 24px 28px;
+      text-align: center;
+    }
+
+    .avatar-wrap {
+      width: 124px;
+      height: 124px;
+      margin: 0 auto 18px;
+      border-radius: 50%;
+      overflow: hidden;
+      border: 4px solid var(--mc-green-hi);
+      box-shadow:
+        0 0 0 3px #0a0c10,
+        0 8px 20px rgba(0, 0, 0, 0.5);
+      background: #000;
+    }
+
+    .avatar {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      image-rendering: pixelated;
+      transform: scale(1.9);
+      display: block;
+    }
+
+    .avatar.fallback-active {
+      transform: scale(1);
+    }
+
+    .username {
+      font-family: 'Press Start 2P', monospace;
+      font-size: 1.15rem;
+      line-height: 1.4;
+      color: #ffffff;
+      text-shadow: 3px 3px 0 #1c1f29;
+      margin-bottom: 10px;
+    }
+
+    .bio {
+      font-size: 1.35rem;
+      color: var(--text-muted);
+      margin-bottom: 24px;
+    }
+
+    .links {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .mc-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      width: 100%;
+      padding: 13px 16px;
+      font-family: 'Press Start 2P', monospace;
+      font-size: 0.72rem;
+      text-decoration: none;
+      color: #ffffff;
+      cursor: pointer;
+      border: 2px solid #0b0d12;
+      transition: transform 0.08s ease, filter 0.12s ease;
+      user-select: none;
+    }
+
+    .mc-btn:hover {
+      filter: brightness(1.08);
+    }
+
+    .mc-btn:active {
+      transform: translateY(3px);
+    }
+
+    .btn-yt {
+      background: var(--yt-bg);
+      box-shadow: inset 0 3px 0 var(--yt-hi), inset 0 -4px 0 var(--yt-lo);
+    }
+
+    .btn-ig {
+      background: var(--ig-bg);
+      box-shadow: inset 0 3px 0 var(--ig-hi), inset 0 -4px 0 var(--ig-lo);
+    }
+
+    .btn-mail {
+      background: var(--mail-bg);
+      box-shadow: inset 0 3px 0 var(--mail-hi), inset 0 -4px 0 var(--mail-lo);
+    }
+
+    .btn-dc {
+      background: var(--dc-bg);
+      box-shadow: inset 0 3px 0 var(--dc-hi), inset 0 -4px 0 var(--dc-lo);
+    }
+
+    .btn-cf {
+      background: var(--cf-bg);
+      box-shadow: inset 0 3px 0 var(--cf-hi), inset 0 -4px 0 var(--cf-lo);
+      margin-top: 4px;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translate(-50%, 24px);
+      background: #141820;
+      color: #8ef56b;
+      border: 2px solid var(--mc-green-hi);
+      box-shadow: 0 0 0 2px #090b0f;
+      padding: 10px 16px;
+      font-family: 'Press Start 2P', monospace;
+      font-size: 0.65rem;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+      z-index: 50;
+      white-space: nowrap;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translate(-50%, 0);
+    }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(5, 7, 11, 0.78);
+      backdrop-filter: blur(4px);
+      display: none;
+      place-items: center;
+      padding: 16px;
+      z-index: 100;
+    }
+
+    .modal-backdrop.open {
+      display: grid;
+    }
+
+    .modal {
+      width: 100%;
+      max-width: 350px;
+      background: var(--card-bg);
+      border: 3px solid var(--dc-hi);
+      box-shadow: 0 0 0 3px #090b0f, 0 18px 40px rgba(0, 0, 0, 0.75);
+      padding: 24px 20px;
+      text-align: center;
+    }
+
+    .modal h2 {
+      font-family: 'Press Start 2P', monospace;
+      font-size: 0.85rem;
+      line-height: 1.5;
+      color: #ffffff;
+      margin-bottom: 12px;
+    }
+
+    .modal p {
+      font-size: 1.35rem;
+      color: var(--text-muted);
+      margin-bottom: 20px;
+    }
+
+    .modal .mc-btn {
+      background: var(--mc-green);
+      box-shadow: inset 0 3px 0 var(--mc-green-hi), inset 0 -4px 0 var(--mc-green-lo);
+    }
+  </style>
+</head>
+<body>
+  <div class="particles" id="particles" aria-hidden="true"></div>
+
+  <main class="card">
+    <div class="avatar-wrap">
+      <img
+        id="avatarImg"
+        src="/avatar"
+        alt="DivyTheOg Avatar"
+        class="avatar"
+        onerror="handleAvatarError(this)"
+      />
+    </div>
+
+    <h1 class="username">DivyTheOg</h1>
+    <p class="bio">Minecraft Creator &amp; Modder</p>
+
+    <div class="links">
+      <a
+        class="mc-btn btn-yt"
+        href="https://youtube.com/@divytheog?si=93Yyq_bYxfz8SqfI"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        YOUTUBE
+      </a>
+
+      <a
+        class="mc-btn btn-ig"
+        href="https://www.instagram.com/divytheog.official?evlk=bzd2bHBpOWM0bmg2"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        INSTAGRAM
+      </a>
+
+      <a
+        class="mc-btn btn-mail"
+        href="mailto:divypatel211020@gmail.com"
+        onclick="copyEmail(event)"
+      >
+        EMAIL
+      </a>
+
+      <button
+        type="button"
+        class="mc-btn btn-dc"
+        onclick="openDiscordModal()"
+      >
+        DISCORD
+      </button>
+
+      <a
+        class="mc-btn btn-cf"
+        href="https://www.curseforge.com/members/theogmodder/projects"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        CURSEFORGE
+      </a>
+    </div>
+  </main>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <div class="modal-backdrop" id="discordModal" onclick="handleBackdropClick(event)">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="discordTitle">
+      <h2 id="discordTitle">Discord under Maintenance!</h2>
+      <p>Check back soon for server updates.</p>
+      <button type="button" class="mc-btn" onclick="closeDiscordModal()">CLOSE</button>
+    </div>
+  </div>
+
+  <script>
+    const EMAIL = 'divypatel211020@gmail.com';
+    const toastEl = document.getElementById('toast');
+    const modalEl = document.getElementById('discordModal');
+    let toastTimer;
+
+    function handleAvatarError(img) {
+      if (img.dataset.fallbackApplied) return;
+      img.dataset.fallbackApplied = '1';
+      img.classList.add('fallback-active');
+      const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 8 8" shape-rendering="crispEdges">
+        <rect width="8" height="8" fill="#9c6b4d"/>
+        <rect x="0" y="0" width="8" height="2" fill="#3a2618"/>
+        <rect x="1" y="3" width="2" height="1" fill="#ffffff"/>
+        <rect x="5" y="3" width="2" height="1" fill="#ffffff"/>
+        <rect x="2" y="3" width="1" height="1" fill="#4b3fa6"/>
+        <rect x="5" y="3" width="1" height="1" fill="#4b3fa6"/>
+        <rect x="3" y="4" width="2" height="2" fill="#7c4d35"/>
+        <rect x="2" y="6" width="4" height="2" fill="#4a2b19"/>
+      </svg>`;
+      img.src = 'data:image/svg+xml;utf8,' + encodeURIComponent(svg);
+    }
+
+    function showToast(message) {
+      toastEl.textContent = message;
+      toastEl.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toastEl.classList.remove('show'), 2400);
+    }
+
+    function copyEmail(event) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(EMAIL).catch(() => {});
+      }
+      showToast('Copied email!');
+    }
+
+    function openDiscordModal() {
+      modalEl.classList.add('open');
+    }
+
+    function closeDiscordModal() {
+      modalEl.classList.remove('open');
+    }
+
+    function handleBackdropClick(event) {
+      if (event.target === modalEl) {
+        closeDiscordModal();
+      }
+    }
+
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape') {
+        closeDiscordModal();
+      }
+    });
+
+    (function spawnParticles() {
+      const container = document.getElementById('particles');
+      const count = 18;
+      for (let i = 0; i < count; i++) {
+        const p = document.createElement('span');
+        p.className = 'particle';
+        p.style.left = `${Math.random() * 100}%`;
+        p.style.animationDuration = `${9 + Math.random() * 10}s`;
+        p.style.animationDelay = `${-Math.random() * 15}s`;
+        const size = `${6 + Math.floor(Math.random() * 8)}px`;
+        p.style.width = size;
+        p.style.height = size;
+        container.appendChild(p);
+      }
+    })();
+  </script>
+</body>
+</html>
